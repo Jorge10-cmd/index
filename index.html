@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>呪術廻戦 — JUJUTSU KAISEN</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --red:#e8192c; --rdim:rgba(232,25,44,.13);
+  --gold:#c9a84c; --gdim:rgba(201,168,76,.12);
+  --ink:#08080f; --paper:#0d0d18;
+  --card:rgba(255,255,255,.03);
+  --border:rgba(255,255,255,.08);
+  --text:#d0cfe8; --muted:#6e6d85;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--ink);color:var(--text);overflow-x:hidden;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:var(--ink);}::-webkit-scrollbar-thumb{background:var(--red);}
+
+.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:500;display:flex;gap:2px;background:rgba(8,8,15,.9);backdrop-filter:blur(24px);border:1px solid var(--border);border-radius:50px;padding:5px;white-space:nowrap;}
+.nav a{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.1em;color:var(--muted);text-decoration:none;padding:7px 13px;border-radius:50px;transition:all .2s;text-transform:uppercase;}
+.nav a:hover{color:#fff;background:var(--rdim);}
+
+.hero{position:relative;height:100vh;min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+.hbg{position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 38%,rgba(232,25,44,.25) 0%,transparent 65%),linear-gradient(180deg,#04040b 0%,#0d0d18 100%);}
+.hkanji{position:absolute;font-family:'Bebas Neue',sans-serif;font-size:clamp(140px,28vw,440px);color:rgba(232,25,44,.04);user-select:none;letter-spacing:-6px;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;line-height:1;pointer-events:none;}
+.heye{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.48em;color:var(--gold);text-transform:uppercase;margin-bottom:18px;opacity:0;animation:fuA .8s .3s forwards;}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(58px,12vw,162px);line-height:.88;letter-spacing:4px;color:#fff;opacity:0;animation:fuA .9s .5s forwards;}
+.hero h1 span{color:var(--red);}
+.hsub{font-family:'Space Mono',monospace;font-size:clamp(.56rem,1.2vw,.76rem);color:var(--muted);letter-spacing:.22em;margin-top:16px;opacity:0;animation:fuA .9s .7s forwards;}
+.hline{width:1px;height:66px;background:linear-gradient(to bottom,var(--red),transparent);margin:34px auto 0;opacity:0;animation:fiA 1.2s 1.1s forwards;}
+
+section{padding:96px clamp(18px,7%,108px);position:relative;}
+.slabel{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.4em;color:var(--red);text-transform:uppercase;margin-bottom:13px;display:flex;align-items:center;gap:10px;}
+.slabel::before{content:'';display:inline-block;width:26px;height:1px;background:var(--red);}
+.slabel.g{color:var(--gold);}.slabel.g::before{background:var(--gold);}
+h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5.5vw,74px);letter-spacing:3px;color:#fff;line-height:1;margin-bottom:46px;}
+h2 em{font-style:normal;color:var(--red);}
+.illus{width:100%;display:block;background:#0a0a14;}
+
+#universo{background:var(--paper);}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px;border:1px solid var(--border);}
+.ucell{position:relative;overflow:hidden;}
+.ucell .illus{aspect-ratio:4/3;transition:transform .55s;}
+.ucell:hover .illus{transform:scale(1.05);}
+.ulbl{position:absolute;bottom:0;left:0;right:0;padding:30px 20px 17px;background:linear-gradient(to top,rgba(6,6,14,.97) 0%,transparent 100%);font-size:.8rem;line-height:1.55;}
+.ulbl strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:2px;color:#fff;margin-bottom:4px;}
+
+#personajes{background:var(--ink);}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:18px;}
+.ccard{border:1px solid var(--border);overflow:hidden;background:var(--card);transition:border-color .3s;}
+.ccard:hover{border-color:var(--red);}
+.ccard .illus{height:280px;transition:transform .5s;}
+.ccard:hover .illus{transform:scale(1.04);}
+.cinfo{padding:20px 22px;border-top:1px solid var(--border);}
+.cname{font-family:'Bebas Neue',sans-serif;font-size:1.75rem;letter-spacing:3px;color:#fff;margin-bottom:4px;}
+.crole{font-family:'Space Mono',monospace;font-size:.57rem;color:var(--red);letter-spacing:.17em;text-transform:uppercase;margin-bottom:9px;}
+.cdesc{font-size:.79rem;color:var(--muted);line-height:1.7;}
+.ctag{display:inline-block;margin-top:11px;padding:3px 10px;border:1px solid var(--border);font-family:'Space Mono',monospace;font-size:.55rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;}
+
+#historia{background:var(--paper);}
+.twrap{position:relative;padding-left:48px;}
+.twrap::before{content:'';position:absolute;left:16px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--red),rgba(232,25,44,.04) 88%,transparent);}
+.ti{position:relative;margin-bottom:52px;}
+.tdot{position:absolute;left:-39px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);border:2px solid var(--ink);}
+.tdot.g{background:var(--gold);box-shadow:0 0 10px var(--gold);}
+.tyear{font-family:'Space Mono',monospace;font-size:.57rem;color:var(--red);letter-spacing:.27em;text-transform:uppercase;margin-bottom:6px;}
+.tyear.g{color:var(--gold);}
+.ttitle{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.28rem,2.7vw,1.72rem);letter-spacing:2px;color:#fff;margin-bottom:8px;line-height:1.1;}
+.tbody{font-size:.81rem;color:var(--muted);line-height:1.78;max-width:610px;}
+.tbody strong{color:var(--text);}
+.tbadge{display:inline-block;margin-top:9px;padding:3px 11px;background:var(--rdim);border:1px solid rgba(232,25,44,.3);font-family:'Space Mono',monospace;font-size:.55rem;color:var(--red);letter-spacing:.18em;text-transform:uppercase;}
+.tbadge.g{background:var(--gdim);border-color:rgba(201,168,76,.3);color:var(--gold);}
+
+/* ── MÚSICA ── */
+#musica{background:var(--ink);}
+.tabbar{display:flex;gap:0;border:1px solid var(--border);margin-bottom:38px;}
+.tabbtn{flex:1;min-width:110px;font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:13px 18px;background:transparent;border:none;border-right:1px solid var(--border);cursor:pointer;transition:all .22s;}
+.tabbtn:last-child{border-right:none;}
+.tabbtn.on{color:#fff;background:var(--rdim);}
+.tabbtn:hover:not(.on){color:var(--text);background:rgba(255,255,255,.025);}
+.tabpanel{display:none;}
+.tabpanel.on{display:block;}
+
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;}
+.vcard{border:1px solid var(--border);background:var(--card);overflow:hidden;transition:border-color .3s;display:flex;flex-direction:column;}
+.vcard:hover{border-color:var(--red);}
+
+/* thumbnail clickeable */
+.vthumb{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;display:block;text-decoration:none;}
+.vthumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;}
+.vcard:hover .vthumb img{transform:scale(1.04);}
+.vthumb-overlay{position:absolute;inset:0;background:rgba(8,8,15,.4);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s;}
+.vthumb:hover .vthumb-overlay{opacity:1;}
+.vplay-icon{width:56px;height:56px;background:rgba(232,25,44,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 28px rgba(232,25,44,.55);}
+.vplay-icon svg{width:22px;height:22px;fill:#fff;margin-left:4px;}
+
+/* etiqueta "YT" flotante sobre thumbnail */
+.vthumb-badge{position:absolute;top:10px;left:10px;font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(8,8,15,.75);backdrop-filter:blur(6px);border:1px solid var(--border);color:var(--muted);padding:3px 8px;border-radius:3px;}
+
+.vinfo{padding:17px 20px 14px;border-top:1px solid var(--border);flex:1;display:flex;flex-direction:column;}
+.vbadge{font-family:'Space Mono',monospace;font-size:.55rem;color:var(--red);letter-spacing:.22em;text-transform:uppercase;margin-bottom:5px;}
+.vbadge.g{color:var(--gold);}
+.vtitle{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px;color:#fff;margin-bottom:2px;}
+.vartist{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--muted);letter-spacing:.1em;margin-bottom:8px;}
+.vdesc{font-size:.76rem;color:var(--muted);line-height:1.63;flex:1;}
+
+/* Botones de plataforma */
+.vplatforms{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;}
+.vpbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--border);background:transparent;border-radius:4px;font-family:'Space Mono',monospace;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:all .22s;white-space:nowrap;}
+.vpbtn svg{width:13px;height:13px;flex-shrink:0;fill:currentColor;}
+.vpbtn:hover{color:#fff;border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.04);}
+.vpbtn.yt:hover{color:#ff2222;border-color:rgba(255,34,34,.4);background:rgba(255,34,34,.06);}
+.vpbtn.ytm:hover{color:#ff7800;border-color:rgba(255,120,0,.4);background:rgba(255,120,0,.06);}
+.vpbtn.sp:hover{color:#1db954;border-color:rgba(29,185,84,.4);background:rgba(29,185,84,.06);}
+
+/* FANS */
+#fans{background:var(--paper);position:relative;overflow:hidden;}
+.viral-intro{max-width:700px;font-size:.88rem;color:var(--muted);line-height:1.75;margin-bottom:50px;border-left:2px solid var(--red);padding-left:24px;}
+.viral-intro strong{color:var(--text);}
+.songs-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:60px;}
+@media(max-width:680px){.songs-grid{grid-template-columns:1fr;}}
+.song-feat{border:1px solid var(--border);background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s;}
+.song-feat:hover{border-color:var(--red);}
+.song-feat .illus{aspect-ratio:16/9;transition:transform .5s;}
+.song-feat:hover .illus{transform:scale(1.04);}
+.song-body{padding:22px 24px;flex:1;}
+.song-label{font-family:'Space Mono',monospace;font-size:.56rem;color:var(--red);letter-spacing:.26em;text-transform:uppercase;margin-bottom:8px;}
+.song-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,3.5vw,2.3rem);letter-spacing:2px;color:#fff;margin-bottom:4px;line-height:1.05;}
+.song-artist{font-family:'Space Mono',monospace;font-size:.62rem;color:var(--gold);letter-spacing:.12em;margin-bottom:14px;}
+.song-desc{font-size:.81rem;color:var(--muted);line-height:1.72;}
+.song-desc strong{color:var(--text);}
+.song-stat{display:inline-block;margin-top:14px;padding:4px 14px;background:var(--rdim);border:1px solid rgba(232,25,44,.3);font-family:'Space Mono',monospace;font-size:.56rem;color:var(--red);letter-spacing:.18em;text-transform:uppercase;}
+
+.fan-editorial{display:grid;grid-template-columns:1.2fr 1fr;gap:2px;margin-bottom:2px;}
+@media(max-width:760px){.fan-editorial{grid-template-columns:1fr;}}
+.fan-big{position:relative;overflow:hidden;}
+.fan-big .illus{aspect-ratio:16/10;transition:transform .6s;}
+.fan-big:hover .illus{transform:scale(1.04);}
+.fan-stack{display:flex;flex-direction:column;gap:2px;}
+.fan-sm{position:relative;overflow:hidden;flex:1;}
+.fan-sm .illus{height:100%;min-height:140px;transition:transform .5s;}
+.fan-sm:hover .illus{transform:scale(1.05);}
+.ov{position:absolute;bottom:0;left:0;right:0;pointer-events:none;}
+.ov-lg{padding:38px 26px 22px;background:linear-gradient(to top,rgba(6,6,14,.97) 0%,transparent 100%);}
+.ov-sm{padding:22px 16px 14px;background:linear-gradient(to top,rgba(6,6,14,.97) 0%,transparent 100%);}
+.ov .fc{font-family:'Space Mono',monospace;font-size:.53rem;color:var(--gold);letter-spacing:.24em;text-transform:uppercase;margin-bottom:6px;}
+.ov .ft{font-family:'Bebas Neue',sans-serif;letter-spacing:2px;color:#fff;line-height:1.05;}
+.ov-lg .ft{font-size:clamp(1.4rem,3vw,2.1rem);margin-bottom:7px;}
+.ov-sm .ft{font-size:1.1rem;margin-bottom:3px;}
+.ov .fb{font-size:.76rem;color:rgba(208,207,232,.7);line-height:1.6;}
+.ov-sm .fb{font-size:.68rem;}
+
+.fan-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px;margin-top:2px;}
+.fan-tile{position:relative;overflow:hidden;}
+.fan-tile .illus{aspect-ratio:3/2;transition:transform .5s;}
+.fan-tile:hover .illus{transform:scale(1.05);}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:2px;border:1px solid var(--border);margin-top:58px;}
+.stat{padding:34px 22px;background:var(--card);border-right:1px solid var(--border);text-align:center;transition:background .3s;}
+.stat:hover{background:var(--rdim);}
+.stat:last-child{border-right:none;}
+.snum{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.1rem,4.3vw,3.4rem);color:var(--red);letter-spacing:2px;line-height:1;margin-bottom:6px;}
+.slbl{font-family:'Space Mono',monospace;font-size:.56rem;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;line-height:1.5;}
+
+footer{padding:46px clamp(18px,7%,108px);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;background:var(--ink);}
+.flogo{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:4px;color:var(--red);}
+.fnote{font-family:'Space Mono',monospace;font-size:.55rem;color:var(--muted);letter-spacing:.1em;text-align:right;line-height:1.7;}
+
+@keyframes fuA{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fiA{from{opacity:0;}to{opacity:1;}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .62s ease,transform .62s ease;}
+.reveal.on{opacity:1;transform:translateY(0);}
+.ti{opacity:0;transform:translateX(-15px);transition:opacity .5s ease,transform .5s ease;}
+.ti.on{opacity:1;transform:translateX(0);}
+
+@media(max-width:600px){
+  .nav{flex-wrap:wrap;border-radius:14px;top:8px;width:92%;justify-content:center;}
+  .nav a{padding:5px 8px;font-size:.52rem;}
+  section{padding:68px 16px;}
+  .twrap{padding-left:32px;}
+  .vgrid{grid-template-columns:1fr;}
+  .vplatforms{gap:6px;}
+  .vpbtn{padding:6px 10px;font-size:.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#universo">Universo</a>
+  <a href="#personajes">Personajes</a>
+  <a href="#historia">Historia</a>
+  <a href="#musica">Música</a>
+  <a href="#fans">Fans</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hbg"></div>
+  <div class="hkanji">呪術廻戦</div>
+  <p class="heye">Gege Akutami · MAPPA · 2018 – 2024</p>
+  <h1>JUJUTSU<br><span>KAISEN</span></h1>
+  <p class="hsub">呪いは負の感情から生まれる &nbsp;·&nbsp; Las maldiciones nacen del miedo</p>
+  <div class="hline"></div>
+</div>
+
+<!-- UNIVERSO -->
+<section id="universo">
+  <div class="slabel">世界観 &nbsp; The World</div>
+  <h2>Universe</h2>
+  <div class="ugrid reveal">
+    <div class="ucell">
+      <img src="https://i.pinimg.com/1200x/09/cd/e2/09cde217dea5f6c905a77e59bb647a1c.jpg" alt="El Mundo Oculto" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;">
+      <div class="ulbl"><strong>The Hidden World</strong>An invisible war fought in the shadows. Civilians never know the danger that surrounds them.</div>
+    </div>
+    <div class="ucell">
+      <img src="https://i.pinimg.com/736x/8f/43/84/8f43841037e4e56f3acf189fe49de039.jpg" alt="Energía Maldita" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;">
+      <div class="ulbl"><strong>Cursed Energy</strong>The power that flows within every human being. Sorcerers master it to create unique techniques.</div>
+    </div>
+    <div class="ucell">
+      <img src="https://i.pinimg.com/1200x/62/58/68/625868dd79abd478c593f6f2ee41ea0a.jpg" alt="Espíritus Malditos" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;">
+      <div class="ulbl"><strong>Cursed Spirits</strong>Born from fear and human hatred. Invisible and unstoppable to those who do not possess cursed energy.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAJES -->
+<section id="personajes">
+  <div class="slabel">登場人物 &nbsp; Protagonists</div>
+  <h2>Characters</h2>
+  <div class="cgrid">
+    <div class="ccard reveal">
+      <img src="https://i.pinimg.com/736x/22/88/b7/2288b792c85093e4f73a3a75cff2b582.jpg" alt="Gojo Satoru" style="width:100%;height:280px;object-fit:cover;object-position:top;display:block;">
+      <div class="cinfo"><div class="cname">SATORU GOJO</div><div class="crole">Special Class · The Strongest</div><p class="cdesc">Bearer of Infinity and the Six Eyes. His death in chapter 236 broke the internet worldwide.</p><span class="ctag">Infinity Technique</span></div>
+    </div>
+    <div class="ccard reveal">
+      <img src="https://i.pinimg.com/736x/1e/ac/96/1eac969481b62a0771ffccde62b89dd9.jpg" alt="Yuji Itadori" style="width:100%;height:280px;object-fit:cover;object-position:top;display:block;">
+      <div class="cinfo"><div class="cname">YUJI ITADORI</div><div class="crole">First Year · Sukuna Vessel</div><p class="cdesc">Sentenced to death from the start. He chooses to use his last days to save as many lives as he can.</p><span class="ctag">Ogre Body</span></div>
+    </div>
+    <div class="ccard reveal">
+      <img src="https://i.pinimg.com/736x/61/56/d8/6156d8610b3aa49ff8e399379500c072.jpg" alt="Ryomen Sukuna" style="width:100%;height:280px;object-fit:cover;object-position:top;display:block;">
+      <div class="cinfo"><div class="cname">RYOMEN SUKUNA</div><div class="crole">King of Curses</div><p class="cdesc">The most powerful sorcerer in history. Cruel, arrogant, unparalleled. The true villain of the world.</p><span class="ctag">Open Court</span></div>
+    </div>
+    <div class="ccard reveal">
+      <img src="https://i.pinimg.com/736x/dc/66/2e/dc662eaf9e7a7b797b2058052f0c1373.jpg" alt="Megumi Fushiguro" style="width:100%;height:280px;object-fit:cover;object-position:top;display:block;">
+      <div class="cinfo"><div class="cname">MEGUMI FUSHIGURO</div><div class="crole">First Year · Ten Shades</div><p class="cdesc">Quiet and calculating. His fate becomes intertwined with Sukuna's own in devastating ways.</p><span class="ctag">Ten Divine Shadows</span></div>
+    </div>
+    <div class="ccard reveal">
+      <img src="https://i.pinimg.com/736x/76/e8/08/76e8089be9f888b0d3cde984da9cb83b.jpg" alt="Nobara Kugisaki" style="width:100%;height:280px;object-fit:cover;object-position:top;display:block;">
+      <div class="cinfo"><div class="cname">NOBARA KUGISAKI</div><div class="crole">First Year · Nail Technique</div><p class="cdesc">Brave and direct. She uses hammers, nails, and straw dummy objects to send curses to her target.</p><span class="ctag">Cursed Resonance</span></div>
+    </div>
+    <div class="ccard reveal">
+      <img src="https://i.pinimg.com/1200x/5d/ec/bb/5decbb6b277c23ff2ae449359a62dd58.jpg" alt="Suguru Geto" style="width:100%;height:280px;object-fit:cover;object-position:top;display:block;">
+      <div class="cinfo"><div class="cname">SUGURU GETO</div><div class="crole">Ex-Sorcerer · Villain</div><p class="cdesc">Gojo's best friend, corrupted by the system. The only one officially expelled from the world of jujutsu.</p><span class="ctag">Curse Manipulation</span></div>
+    </div>
+    <div class="ccard reveal">
+      <img src="https://i.pinimg.com/736x/a2/e3/5f/a2e35f521767c5290c598e0240310026.jpg" alt="Toji Fushiguro" style="width:100%;height:280px;object-fit:cover;object-position:top;display:block;">
+      <div class="cinfo"><div class="cname">TOJI FUSHIGURO</div><div class="crole">The Sorcerer Killer · Megumi's Father</div><p class="cdesc">Without any cursed energy, he overcame the most powerful sorcerers with pure physical strength and weapons.</p><span class="ctag">Zero Damned Energy</span></div>
+    </div>
+    <div class="ccard reveal">
+      <img src="https://i.pinimg.com/736x/d5/26/93/d526939c7d3e18464d9b8d78d98b6e5c.jpg" alt="Kento Nanami" style="width:100%;height:280px;object-fit:cover;object-position:top;display:block;">
+      <div class="cinfo"><div class="cname">KENTO NANAMI</div><div class="crole">Grade 1 · Former Office Worker</div><p class="cdesc">He left the corporate world because it was "just as pointless as this." Serious, direct, and brutally efficient.</p><span class="ctag">7:3 Ratio Technique</span></div>
+    </div>
+    <div class="ccard reveal">
+      <img src="https://i.pinimg.com/736x/f2/19/8c/f2198c4950872f3e5627b14f9c90e731.jpg" alt="Yuta Okkotsu" style="width:100%;height:280px;object-fit:cover;object-position:top;display:block;">
+      <div class="cinfo"><div class="cname">YUTA OKKOTSU</div><div class="crole">Special Class · Protagonist of JJK 0</div><p class="cdesc">Haunted by Rika Orimoto's curse, he becomes one of the most powerful under Gojo's tutelage.</p><span class="ctag">Copy Technique · Rika</span></div>
+    </div>
+    <div class="ccard reveal">
+      <img src="https://i.pinimg.com/1200x/18/69/2f/18692f5f32c5fa07b6f4d9772a00a9e8.jpg" alt="Choso" style="width:100%;height:280px;object-fit:cover;object-position:top;display:block;">
+      <div class="cinfo"><div class="cname">CHOSO</div><div class="crole">Painting of Death No. 1 · Yuji's Brother</div><p class="cdesc">Half human, half cursed spirit. He started as an antagonist until he recognized Yuji as his brother.</p><span class="ctag">Blood Manipulation</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORIA -->
+<section id="historia">
+  <div class="slabel">時系列 &nbsp; History</div>
+  <h2>How it changed over time</h2>
+  <div class="twrap">
+    <div class="ti"><div class="tdot"></div><div class="tyear">March 2018 — Weekly Shōnen Jump</div><div class="ttitle">The Manga Begins</div><p class="tbody">Gege Akutami begins serialization. No one imagines the magnitude of what's to come.</p><span class="tbadge">Start of the Manga</span></div>
+    <div class="ti"><div class="tdot"></div><div class="tyear">October 2020 — MAPPA</div><div class="ttitle">Anime Explodes the World</div><p class="tbody">MAPPA premieres Season 1 with<strong>"Kaikai Kitan"</strong>Eve's manga sales rise<strong>470%</strong> In a matter of weeks. A global phenomenon is born.</p><span class="tbadge">Anime · Season 1</span></div>
+    <div class="ti"><div class="tdot"></div><div class="tyear">December 2021 — Cinemas</div><div class="ttitle">Jujutsu Kaisen 0 — The Movie</div><p class="tbody">The prequel in theaters grosses<strong>almost $200 million</strong>. One of the highest-grossing anime films in history.</p><span class="tbadge">Movie · $198M</span></div>
+    <div class="ti"><div class="tdot"></div><div class="tyear">July–December 2023 — Season 2</div><div class="ttitle">The Shibuya Arc — The Point of No Return</div><p class="tbody">MAPPA takes animation to another level. Gojo is sealed. The most brutal and acclaimed arc in modern shōnen.</p><span class="tbadge">Peak Arc · S2</span></div>
+    <div class="ti"><div class="tdot g"></div><div class="tyear g">September 2023 — Chapter 236</div><div class="ttitle">Gojo's Death — Twitter Crashes</div><p class="tbody">Gojo dies. Twitter collapses. Duolingo posts a meme. Fans in Chile build a roadside shrine. All unprecedented in anime.</p><span class="tbadge g">Global Viral</span></div>
+    <div class="ti"><div class="tdot"></div><div class="tyear">January 2026 — Season 3</div><div class="ttitle">Culling Games — The Anime Continues</div><p class="tbody">S3 adapts the Culling Games with <strong>"AIZO"</strong> by King Gnu. Dark, brutal. Extended final episode on <strong>March 26, 2026</strong>.</p><span class="tbadge">Anime · S3</span></div>
+    <div class="ti"><div class="tdot g"></div><div class="tyear g">September 2024 — Chapter 270</div><div class="ttitle">The Manga Ends — 150 Million Copies</div><p class="tbody">270 chapters. 6 years. <strong>Over 150 million copies</strong>. The legend continues.</p><span class="tbadge g">End · 150M copies</span></div>
+  </div>
+</section>
+
+<!-- MÚSICA -->
+<section id="musica">
+  <div class="slabel">音楽 &nbsp; Music</div>
+  <h2>Openings<br>&amp; <em>Endings</em></h2>
+
+  <!-- SVG icons (hidden, referenciados por use href) -->
+  <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ico-yt" viewBox="0 0 24 24">
+      <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/>
+    </symbol>
+    <symbol id="ico-ytm" viewBox="0 0 24 24">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 13.5v-7l6 3.5-6 3.5z"/>
+    </symbol>
+    <symbol id="ico-sp" viewBox="0 0 24 24">
+      <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+    </symbol>
+  </svg>
+
+  <div class="tabbar">
+    <button class="tabbtn on" onclick="switchTab('ops',this)">▶ Openings</button>
+    <button class="tabbtn" onclick="switchTab('eds',this)">▶ Endings</button>
+  </div>
+
+  <!-- OPENINGS -->
+  <div class="tabpanel on" id="tab-ops">
+    <div class="vgrid">
+
+      <!-- OP 1 -->
+      <div class="vcard reveal">
+        <a class="vthumb" href="https://www.youtube.com/watch?v=pkKu9hLT-t8" target="_blank" rel="noopener">
+          <img src="https://img.youtube.com/vi/pkKu9hLT-t8/maxresdefault.jpg" alt="Kaikai Kitan" loading="lazy">
+          <span class="vthumb-badge">Click para ver</span>
+          <div class="vthumb-overlay"><div class="vplay-icon"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div></div>
+        </a>
+        <div class="vinfo">
+          <div class="vbadge">OP 1 · T1 Parte 1</div>
+          <div class="vtitle">廻廻奇譚 — KAIKAI KITAN</div>
+          <div class="vartist">Eve</div>
+            <p class="vdesc">The opening that introduced JJK to the world. <strong style="color:var(--text)">100M views in 5 months.</strong> Won Best Opening Crunchyroll 2021.</p>          <div class="vplatforms">
+            <a class="vpbtn yt" href="https://www.youtube.com/watch?v=pkKu9hLT-t8" target="_blank" rel="noopener">
+              <svg><use href="#ico-yt"/></svg> YouTube
+            </a>
+            <a class="vpbtn ytm" href="https://music.youtube.com/search?q=Kaikai+Kitan+Eve" target="_blank" rel="noopener">
+              <svg><use href="#ico-ytm"/></svg> YT Music
+            </a>
+            <a class="vpbtn sp" href="https://open.spotify.com/search/Kaikai%20Kitan%20Eve" target="_blank" rel="noopener">
+              <svg><use href="#ico-sp"/></svg> Spotify
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- OP 2 -->
+      <div class="vcard reveal">
+        <a class="vthumb" href="https://youtu.be/LFTE4W--Htk?si=Gvz0vac15BqiiEFu" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/LFTE4W--Htk/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD_wjBRackA7DOed5rHZbrQKc9B6w" alt="VIVID VICE" loading="lazy">
+          <span class="vthumb-badge">Click para ver</span>
+          <div class="vthumb-overlay"><div class="vplay-icon"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div></div>
+        </a>
+        <div class="vinfo">
+          <div class="vbadge">OP 2 · T1 Parte 2</div>
+          <div class="vtitle">VIVID VICE</div>
+          <div class="vartist">Who-ya Extended</div>
+            <p class="vdesc">Darker and faster. The curses have fun while the sorcerers march into battle.</p>          <div class="vplatforms">
+            <a class="vpbtn yt" href="https://www.youtube.com/watch?v=S9Bz5MYFiPw" target="_blank" rel="noopener">
+              <svg><use href="#ico-yt"/></svg> YouTube
+            </a>
+            <a class="vpbtn ytm" href="https://music.youtube.com/search?q=VIVID+VICE+Who-ya+Extended" target="_blank" rel="noopener">
+              <svg><use href="#ico-ytm"/></svg> YT Music
+            </a>
+            <a class="vpbtn sp" href="https://open.spotify.com/search/VIVID%20VICE%20Who-ya%20Extended" target="_blank" rel="noopener">
+              <svg><use href="#ico-sp"/></svg> Spotify
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- OP 3 -->
+      <div class="vcard reveal">
+        <a class="vthumb" href="https://youtu.be/gcgKUcJKxIs?si=BwVu44tTJFSya-td" target="_blank" rel="noopener">
+          <img src="data:image/jpeg;base64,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" alt="Ao no Sumika" loading="lazy">
+          <span class="vthumb-badge">Click para ver</span>
+          <div class="vthumb-overlay"><div class="vplay-icon"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div></div>
+        </a>
+        <div class="vinfo">
+          <div class="vbadge g">OP 3 · T2 · Pasado de Gojo</div>
+          <div class="vtitle">青のすみか — AO NO SUMIKA</div>
+          <div class="vartist">Tatsuya Kitani</div>
+            <p class="vdesc">The most nostalgic. Gojo and Geto's youth. Knowing what comes next, every frame hurts.</p>          
+            <div class="vplatforms">
+            <a class="vpbtn yt" href="https://www.youtube.com/watch?v=sGCrFkBzVvE" target="_blank" rel="noopener">
+              <svg><use href="#ico-yt"/></svg> YouTube
+            </a>
+            <a class="vpbtn ytm" href="https://music.youtube.com/search?q=Ao+no+Sumika+Tatsuya+Kitani" target="_blank" rel="noopener">
+              <svg><use href="#ico-ytm"/></svg> YT Music
+            </a>
+            <a class="vpbtn sp" href="https://open.spotify.com/search/Ao%20no%20Sumika%20Tatsuya%20Kitani" target="_blank" rel="noopener">
+              <svg><use href="#ico-sp"/></svg> Spotify
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- OP 4 -->
+      <div class="vcard reveal">
+        <a class="vthumb" href="https://youtu.be/5yb2N3pnztU?si=gVfKavyjqytkwi7H" target="_blank" rel="noopener">
+          <img src="data:image/jpeg;base64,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" alt="SPECIALZ" loading="lazy">
+          <span class="vthumb-badge">Click para ver</span>
+          <div class="vthumb-overlay"><div class="vplay-icon"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div></div>
+        </a>
+        <div class="vinfo">
+          <div class="vbadge">OP 4 · T2 · Arco de Shibuya</div>
+          <div class="vtitle">SPECIALZ</div>
+          <div class="vartist">King Gnu</div>
+            <p class="vdesc">Dark, red and black. Mahito dancing in the subway. The <strong style="color:var(--text)">best opening</strong> according to many fans.</p>          <div class="vplatforms">
+            <a class="vpbtn yt" href="https://www.youtube.com/watch?v=gNILe1cHRJM" target="_blank" rel="noopener">
+              <svg><use href="#ico-yt"/></svg> YouTube
+            </a>
+            <a class="vpbtn ytm" href="https://music.youtube.com/search?q=SPECIALZ+King+Gnu" target="_blank" rel="noopener">
+              <svg><use href="#ico-ytm"/></svg> YT Music
+            </a>
+            <a class="vpbtn sp" href="https://open.spotify.com/search/SPECIALZ%20King%20Gnu" target="_blank" rel="noopener">
+              <svg><use href="#ico-sp"/></svg> Spotify
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- OP 5 -->
+      <div class="vcard reveal">
+        <a class="vthumb" href="https://youtu.be/Xr032EhUDPw?si=WS-oUPQ9HvwlrSmU" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/Xr032EhUDPw/maxresdefault.jpg" alt="AIZO" loading="lazy">
+          <span class="vthumb-badge">Click para ver</span>
+          <div class="vthumb-overlay"><div class="vplay-icon"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div></div>
+        </a>
+        <div class="vinfo">
+          <div class="vbadge">OP 5 · T3 · Culling Games</div>
+          <div class="vtitle">AIZO</div>
+          <div class="vartist">King Gnu</div>
+          <p class="vdesc">"Love me! Hate me! Kill me!" — Yuji's inner scream turned into a song.</p>
+          <div class="vplatforms">
+            <a class="vpbtn yt" href="https://www.youtube.com/watch?v=OM7o8bWFDWI" target="_blank" rel="noopener">
+              <svg><use href="#ico-yt"/></svg> YouTube
+            </a>
+            <a class="vpbtn ytm" href="https://music.youtube.com/search?q=AIZO+King+Gnu" target="_blank" rel="noopener">
+              <svg><use href="#ico-ytm"/></svg> YT Music
+            </a>
+            <a class="vpbtn sp" href="https://open.spotify.com/search/AIZO%20King%20Gnu" target="_blank" rel="noopener">
+              <svg><use href="#ico-sp"/></svg> Spotify
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ENDINGS -->
+  <div class="tabpanel" id="tab-eds">
+    <div class="vgrid">
+
+      <!-- ED 1 -->
+      <div class="vcard reveal">
+        <a class="vthumb" href="https://youtu.be/6riDJMI-Y8U?si=AjTZ-Bmt_y39AF-e" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/6riDJMI-Y8U/maxresdefault.jpg" alt="Lost in Paradise" loading="lazy">
+          <span class="vthumb-badge">Click para ver</span>
+          <div class="vthumb-overlay"><div class="vplay-icon"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div></div>
+        </a>
+        <div class="vinfo">
+          <div class="vbadge g">ED 1 · T1 Parte 1</div>
+          <div class="vtitle">LOST IN PARADISE</div>
+          <div class="vartist">ALI feat. AKLO</div>
+          <p class="vdesc">Yuji and Todo dancing funk. <strong style="color:var(--text)">Won Best Ending</strong> Crunchyroll Awards 2021.</p>
+          <div class="vplatforms">
+            <a class="vpbtn yt" href="https://www.youtube.com/watch?v=M7qBpJXjB04" target="_blank" rel="noopener">
+              <svg><use href="#ico-yt"/></svg> YouTube
+            </a>
+            <a class="vpbtn ytm" href="https://music.youtube.com/search?q=Lost+in+Paradise+ALI+AKLO" target="_blank" rel="noopener">
+              <svg><use href="#ico-ytm"/></svg> YT Music
+            </a>
+            <a class="vpbtn sp" href="https://open.spotify.com/search/Lost%20in%20Paradise%20ALI%20AKLO" target="_blank" rel="noopener">
+              <svg><use href="#ico-sp"/></svg> Spotify
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ED 2 -->
+      <div class="vcard reveal">
+        <a class="vthumb" href="https://youtu.be/f8JWhakG2Pc?si=x2nK8wwoHCLgEE7X" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/f8JWhakG2Pc/maxresdefault.jpg" alt="Give it back" loading="lazy">
+          <span class="vthumb-badge">Click para ver</span>
+          <div class="vthumb-overlay"><div class="vplay-icon"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div></div>
+        </a>
+        <div class="vinfo">
+          <div class="vbadge">ED 2 · T1 Parte 2</div>
+          <div class="vtitle">GIVE IT BACK</div>
+          <div class="vartist">Cö shu Nie</div>
+          <p class="vdesc">Melancholic and ethereal. Perfectly contrasts with the brutality of the arc.</p>          
+          <div class="vplatforms">
+            <a class="vpbtn yt" href="https://www.youtube.com/watch?v=VQrOl7EzfVY" target="_blank" rel="noopener">
+              <svg><use href="#ico-yt"/></svg> YouTube
+            </a>
+            <a class="vpbtn ytm" href="https://music.youtube.com/search?q=Give+it+back+Coshu+Nie" target="_blank" rel="noopener">
+              <svg><use href="#ico-ytm"/></svg> YT Music
+            </a>
+            <a class="vpbtn sp" href="https://open.spotify.com/search/Give%20it%20back%20Coshu%20Nie" target="_blank" rel="noopener">
+              <svg><use href="#ico-sp"/></svg> Spotify
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ED 3 -->
+      <div class="vcard reveal">
+        <a class="vthumb" href="https://youtu.be/ZSLmP-af8W0?si=dDqkFvH2j3tEBJ0U" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/ZSLmP-af8W0/maxresdefault.jpg" alt="Akari" loading="lazy">
+          <span class="vthumb-badge">Click para ver</span>
+          <div class="vthumb-overlay"><div class="vplay-icon"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div></div>
+        </a>
+        <div class="vinfo">
+          <div class="vbadge g">ED 3 · T2 · Pasado de Gojo</div>
+          <div class="vtitle">燈 — AKARI</div>
+          <div class="vartist">Soushi Sakiyama</div>
+          <p class="vdesc">Geto's emotional journey as his friendship with Gojo tears apart. One of the most emotional.</p>
+          <div class="vplatforms">
+            <a class="vpbtn yt" href="https://www.youtube.com/watch?v=RsE_3jdHMdg" target="_blank" rel="noopener">
+              <svg><use href="#ico-yt"/></svg> YouTube
+            </a>
+            <a class="vpbtn ytm" href="https://music.youtube.com/search?q=Akari+Soushi+Sakiyama" target="_blank" rel="noopener">
+              <svg><use href="#ico-ytm"/></svg> YT Music
+            </a>
+            <a class="vpbtn sp" href="https://open.spotify.com/search/Akari%20Soushi%20Sakiyama" target="_blank" rel="noopener">
+              <svg><use href="#ico-sp"/></svg> Spotify
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ED 4 -->
+      <div class="vcard reveal">
+        <a class="vthumb" href="https://youtu.be/fR0tqhqM7Yg?si=R4bex78DaLUM7WI7" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/fR0tqhqM7Yg/maxresdefault.jpg" alt="More than words" loading="lazy">
+          <span class="vthumb-badge">Click para ver</span>
+          <div class="vthumb-overlay"><div class="vplay-icon"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div></div>
+        </a>
+        <div class="vinfo">
+          <div class="vbadge">ED 4 · T2 · Shibuya</div>
+          <div class="vtitle">MORE THAN WORDS</div>
+          <div class="vartist">Hitsujibungaku</div>
+          <p class="vdesc">Dreamlike and desolate. After the Shibuya Arc, this song leaves you in quiet shock.</p>
+          <div class="vplatforms">
+            <a class="vpbtn yt" href="https://www.youtube.com/watch?v=YGVZH8-LGYA" target="_blank" rel="noopener">
+              <svg><use href="#ico-yt"/></svg> YouTube
+            </a>
+            <a class="vpbtn ytm" href="https://music.youtube.com/search?q=More+than+words+Hitsujibungaku" target="_blank" rel="noopener">
+              <svg><use href="#ico-ytm"/></svg> YT Music
+            </a>
+            <a class="vpbtn sp" href="https://open.spotify.com/search/More%20than%20words%20Hitsujibungaku" target="_blank" rel="noopener">
+              <svg><use href="#ico-sp"/></svg> Spotify
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ED 5 -->
+      <div class="vcard reveal">
+        <a class="vthumb" href="https://youtu.be/-i8LR9-WVps?si=gCoqZuo-svMm2Ud5" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/-i8LR9-WVps/maxresdefault.jpg" alt="Yoake no Uta" loading="lazy">
+          <span class="vthumb-badge">Click para ver</span>
+          <div class="vthumb-overlay"><div class="vplay-icon"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div></div>
+        </a>
+        <div class="vinfo">
+          <div class="vbadge g">ED 5 · T3 · Culling Games</div>
+          <div class="vtitle">よあけのうた — YOAKE NO UTA</div>
+          <div class="vartist">jo0ji</div>
+          <p class="vdesc">Serene and hopeful. "Song of Dawn" — there is always a morning after the darkness.</p>
+          <div class="vplatforms">
+            <a class="vpbtn yt" href="https://www.youtube.com/watch?v=qMCFUhiJIqs" target="_blank" rel="noopener">
+              <svg><use href="#ico-yt"/></svg> YouTube
+            </a>
+            <a class="vpbtn ytm" href="https://music.youtube.com/search?q=Yoake+no+Uta+jo0ji" target="_blank" rel="noopener">
+              <svg><use href="#ico-ytm"/></svg> YT Music
+            </a>
+            <a class="vpbtn sp" href="https://open.spotify.com/search/Yoake%20no%20Uta%20jo0ji" target="_blank" rel="noopener">
+              <svg><use href="#ico-sp"/></svg> Spotify
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FANS -->
+<section id="fans">
+  <div class="slabel g">ファン &amp; カルチャー &nbsp; Culture</div>
+<h2>What the world<br>did for <em>JJK</em></h2>
+<p class="viral-intro reveal">Jujutsu Kaisen didn't just have its own openings. The global community adopted songs that <strong>had nothing to do with the anime</strong> and turned them into the unofficial soundtrack for Gojo vs Sukuna.</p>
+  <style>
+  .song-feat-v{border:1px solid var(--border);background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s;}
+  .song-feat-v:hover{border-color:var(--red);}
+  .song-feat-v .vframe{position:relative;width:100%;aspect-ratio:16/9;}
+  .song-feat-v .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:none;display:block;}
+  </style>
+
+  <div class="songs-grid reveal">
+  <div class="vcard reveal">
+    <a class="vthumb" href="https://www.youtube.com/watch?v=44pt8w67S8I" target="_blank" rel="noopener">
+      <img src="https://i.ytimg.com/vi/44pt8w67S8I/maxresdefault.jpg" alt="Lady Gaga - Judas" loading="lazy">
+    </a>
+    <div class="song-body">
+      <div class="song-label">Viral Song · TikTok · 2023–2025</div>
+      <div class="song-title">JUDAS</div>
+      <div class="song-artist">Lady Gaga · 2011 — came back because of JJK</div>
+      <p class="song-desc">A 2011 song that <strong>completely came back to life</strong> thanks to JJK. Fans used it in Gojo vs Sukuna edits — the lyrics about following the one who betrays you fit perfectly.<br><br>The edit by DomiiEdits reached <strong>3.8 million likes</strong> on TikTok.</p>
+      <span class="song-stat">3.8M likes · Edit by DomiiEdits</span>
+    </div>
+  </div>
+
+  <div class="vcard reveal">
+    <a class="vthumb" href="https://music.youtube.com/watch?v=n-cH2WyYJiA&si=jMDnJPPUNaIsQdAI" target="_blank" rel="noopener">
+      <img src="https://i.ytimg.com/vi/n-cH2WyYJiA/maxresdefault.jpg" alt="Demi Lovato - I Will Survive" loading="lazy">
+    </a>
+    <div class="song-body">
+      <div class="song-label">Viral Song · TikTok / Edits</div>
+      <div class="song-title">I WILL SURVIVE</div>
+      <div class="song-artist">Demi Lovato — viral cover version</div>
+      <p class="song-desc">Demi Lovato's version became the song about <strong>Yuji's moments of survival</strong>. Edits went viral after the Shibuya Arc.</p>
+      <span class="song-stat">Millions of views · Yuji edit format</span>
+    </div>
+  </div>
+</div>
+<div class="slabel g" style="margin-bottom:28px;">What the community built</div>
+  <div class="slabel g" style="margin-bottom:28px;">Lo que la comunidad construyó</div>
+
+  <div class="fan-editorial reveal">
+    <div class="fan-big">
+      <img src="https://www.metro.cl/img/noticias/20230927_115711_511423174.jpg" alt="La Animita de Gojo" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;">
+      <div class="ov ov-lg">
+        <div class="fc">Santiago, Chile · September 2023</div>
+        <div class="ft">Gojo's Shrine</div>
+        <p class="fb">After chapter 236, Chilean fans built a traditional street offering in front of the Crunchyroll billboard at the Metro station.</p>
+      </div>
+    </div>
+
+  <div class="fan-tiles reveal">
+    <div class="fan-tile">
+      <img src="https://i.ytimg.com/vi/VquSESptApU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAWSd5k8JbdCENCm5G8V7StEhQM7g" alt="Duolingo llora a Gojo" style="width:100%;aspect-ratio:3/2;object-fit:cover;display:block;">
+<div class="ov ov-sm"><div class="fc">Pop Culture · Viral</div><div class="ft">Duolingo Cries for Gojo</div><p class="fb">Duolingo posted an official meme mourning Gojo's death.</p></div>
+    </div>
+    <div class="fan-tile">
+      <img src="https://multianime.com.mx/wp-content/uploads/2025/05/Jujutsu-Kaisen-se-une-a-la-MLB-Lanzan-jersey-exclusivo-en-la-noche-tematica-con-Texas-Rangers.jpg" alt="Texas Rangers JJK Night" style="width:100%;aspect-ratio:3/2;object-fit:cover;display:block;">
+     <div class="ov ov-sm"><div class="fc">Sports · MLB 2024</div><div class="ft">Texas Rangers JJK Night</div><p class="fb">Official themed jerseys. Anime made it to the Major Leagues.</p></div>
+    </div>
+    <div class="fan-tile">
+    <img src="https://s7d1.scene7.com/is/image/mcdonalds/Special%20Grade%20Garlic%20Sauce%20Hero%20Asset%20(2):hero-desktop?resmode=sharp2" alt="McDonald's × JJK" style="width:100%;aspect-ratio:3/2;object-fit:cover;display:block;">
+    <div class="ov ov-sm"><div class="fc">Collaborations · 2024</div><div class="ft">McDonald's × JJK</div><p class="fb">Official anime-themed sauce.</p></div>
+    </div>
+    <div class="fan-tile">
+      <img src="https://preview.redd.it/jujutsu-kaisen-has-reached-150-million-copies-in-circulation-v0-ww1fkvf2ga8g1.jpeg?auto=webp&s=235695857f124ee0010a7a8a25d16bab15086404" alt="Edits TikTok" style="width:100%;aspect-ratio:3/2;object-fit:cover;display:block;">
+      <div class="ov ov-sm"><div class="fc">Fan Art &amp; Global Edits</div><div class="ft">Millions of TikTok Edits</div><p class="fb">#JJK has accumulated tens of millions of posts.</p></div>
+    </div>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><div class="snum">150M+</div><div class="slbl">Copies in<br>circulation</div></div>
+    <div class="stat"><div class="snum">#1</div><div class="slbl">Anime of the Year<br>Crunchyroll 2023</div></div>
+    <div class="stat"><div class="snum">$198M</div><div class="slbl">JJK 0<br>at the box office</div></div>
+    <div class="stat"><div class="snum">3.8M</div><div class="slbl">Likes on<br>Judas × JJK edit</div></div>
+    <div class="stat"><div class="snum">236</div><div class="slbl">Chapter that<br>broke Twitter</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="flogo">呪術廻戦</div>
+  <div class="fnote">Encyclopedic Project · Unofficial<br>© Gege Akutami / Shueisha / MAPPA</div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');obs.unobserve(x.target);}});},{threshold:.06});
+document.querySelectorAll('.reveal,.ti').forEach(el=>obs.observe(el));
+function switchTab(id,btn){
+  document.querySelectorAll('.tabpanel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tabbtn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+</script>
+</body>
+</html>
